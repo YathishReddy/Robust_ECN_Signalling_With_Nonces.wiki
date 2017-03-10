@@ -21,20 +21,21 @@
 * When the router's buffer is not yet full and the router is prepared to drop a packet to inform end nodes of yet full and the router is prepared to drop a packet to inform end nodes of incipient congestion, the router should first check to see if the ECT codepoint is set (i.e., binary code 10 or 01) in that packet's IP header. If so, then instead of dropping the packet, the router may instead set the CE codepoint in the IP header.
 
 
-Rules for Robust ECN:
+# Rules for Robust ECN:
 
-1) Sender Behavior
-To place a one bit nonce value on every ECN-capable IP packet, the sender uses the two ECT codepoints as follows: ECT(0) represents a nonce of 0, and ECT(1) a nonce of 1. As in ECN, retransmissions are not ECN capable, so carry no nonce. The sender maintains a mapping from each packet's end sequence number to the expected nonce sum in the acknowledgement bearing that sequence number.
+### 1) Sender Behavior
+
+To place a one bit nonce value on every ECN-capable IP packet, the sender uses the two ECT codepoints as follows: 
+
+* ECT(0) represents a nonce of 0, and ECT(1) a nonce of 1. As in ECN, retransmissions are not ECN capable, so carry no nonce. The sender maintains a mapping from each packet's end sequence number to the expected nonce sum in the acknowledgement bearing that sequence number.
 
 
-2) Router Behavior
-Routers behave as specified in ECN [RFC 3168]. When a router drops or marks a packet to signal congestion, the original value of the nonce, in ECT(0) or ECT(1), is removed. Once the nonce is removed, the dishonest receiver cannot acknowledge this packet without successfully guessing the value of the original nonce.
+### 2) Router Behavior
 
-The TCP receiver maintains and updates the nonce sum whenever an in-order packet arrives with a new ECN nonce. The receiver returns the current nonce sum in each TCP acknowledgement. As packets are removed from the queue (of received packets) to be
-As packets are removed from the queue (of received packets) to be acknowledged, the nonce is recovered from the IP header. The nonce is added to the current nonce sum and the acknowledgement sequence number is advanced for this packet. Receiver behavior is otherwise unchanged from ECN [RFC3168].
+* Routers behave as specified in ECN [RFC 3168]. When a router drops or marks a packet to signal congestion, the original value of the nonce, in ECT(0) or ECT(1), is removed. Once the nonce is removed, the dishonest receiver cannot acknowledge this packet without successfully guessing the value of the original nonce.
 
-3) Receiver Behavior
-The TCP receiver maintains and updates the nonce sum whenever an in-order packet arrives with a new ECN nonce. The receiver returns the current nonce sum in each TCP acknowledgement. As packets are removed from the queue (of received packets) to be
-The Robust ECN Protocol As packets are removed from the queue (of received packets) to be acknowledged, the nonce is recovered from the IP header. The
-nonce is added to the current nonce sum and the acknowledgement sequence number is advanced for this packet. Receiver behavior is otherwise unchanged from ECN [RFC3168].
+### 3) Receiver Behavior
+* The TCP receiver maintains and updates the nonce sum whenever an in-order packet arrives with a new ECN nonce. The receiver returns the current nonce sum in each TCP acknowledgement.
+* As packets are removed from the queue (of received packets) to be The Robust ECN Protocol As packets are removed from the queue (of received packets) to be acknowledged, the nonce is recovered from the IP header. The nonce is added to the current nonce sum and the acknowledgement sequence number is advanced for this packet. 
+* Receiver behavior is otherwise unchanged from ECN [RFC3168].
 
