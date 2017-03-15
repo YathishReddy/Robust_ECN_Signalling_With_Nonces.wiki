@@ -6,3 +6,9 @@ The ECN-nonce is a simple, efficient mechanism to eliminate the potential abuse 
 1. Walk through RFC3540 Robust ECN Signalling with Nonces.
 2. The Differences between the behaviour of Sender, Receiver and Router are Explained [here](https://github.com/YathishReddy/Robust_ECN_Signallling_With_Nonces/wiki/Differences-In-Behaviours-of-Sender,-Reciever-and-Router-in-ECN-and-Robust-ECN-Signalling-with-Nonces)
 
+
+### Week 2 : 
+
+1. Discussed with mentor and got rough idea about where the changes should be done.
+2. Identified the part of the code which implements ECN in ns-3
+3. Understood that we have to change methods for ECN in the file /src/internet/model/tcp-socketbase.cc
