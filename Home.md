@@ -12,3 +12,9 @@ The ECN-nonce is a simple, efficient mechanism to eliminate the potential abuse 
 1. Discussed with mentor and got rough idea about where the changes should be done.
 2. Identified the part of the code which implements ECN in ns-3
 3. Understood that we have to change methods for ECN in the file /src/internet/model/tcp-socketbase.cc
+
+
+### Week 3 : 
+
+1. Read the documentation of ns-3 relevant to the project.
+2. Went through the structure of ns-3 and its working. Understood coding style of ns-3 and related C++ features.
